@@ -1,0 +1,50 @@
+{
+  "version": 3,
+  "name": "KrakenD Learning Lab",
+  "port": 8080,
+
+  "extra_config": {
+    "github_com/devopsfaith/krakend-openapi": {
+      "path": "/openapi.json"
+    },
+    "telemetry/metrics": {
+      "collection_time": "60s",
+      "listen_address": ":8090"
+    }
+  },
+
+  "endpoints": [
+    {
+      "endpoint": "/api/users/{id}",
+      "method": "GET",
+      "backend": [
+        {
+          "host": ["http://host.docker.internal:8001"],
+          "url_pattern": "/users/{id}"
+        }
+      ]
+    },
+
+    {
+      "endpoint": "/api/products/{id}",
+      "method": "GET",
+      "backend": [
+        {
+          "host": ["http://host.docker.internal:8002"],
+          "url_pattern": "/products/{id}"
+        }
+      ]
+    },
+
+    {
+      "endpoint": "/api/orders/{id}",
+      "method": "GET",
+      "backend": [
+        {
+          "host": ["http://host.docker.internal:8003"],
+          "url_pattern": "/orders/{id}"
+        }
+      ]
+    }
+  ]
+}
